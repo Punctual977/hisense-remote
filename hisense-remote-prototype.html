@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>Hisense Remote</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#1a2333;--panel2:#263247;--blue:#3478f6;--muted:#9ba9bd;--text:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#182338,#0e1320 55%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:460px;margin:auto;padding:24px 18px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 22px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:.12em}.tv{width:42px;height:34px;border:2px solid #dce7fa;border-radius:8px;display:grid;place-items:center;font-size:20px}
+.status{font-size:12px;color:#ffcf79;background:#49371e;padding:7px 10px;border-radius:30px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.card{background:rgba(26,35,51,.94);border:1px solid #2b3950;border-radius:24px;padding:18px;margin-bottom:15px;box-shadow:0 12px 32px #0003}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+button{border:0;color:var(--text);font:inherit;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.96)}
+.iconbtn{width:48px;height:48px;border-radius:16px;background:var(--panel2);font-size:20px}
+.power{background:#4b2830;color:#ff9eaa}
+.dpad{width:238px;height:238px;margin:15px auto 8px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:7px}
+.dpad button{background:var(--panel2);font-size:25px;border-radius:17px}
+.dpad .ok{background:var(--blue);border-radius:50%;font-size:17px;font-weight:800}
+.blank{visibility:hidden}
+.controls{display:flex;justify-content:space-around;gap:8px;margin-top:14px}
+.control{display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.widebtn{width:100%;background:var(--panel2);padding:13px;border-radius:14px}
+input{width:100%;background:#101827;color:var(--text);border:1px solid #35445d;border-radius:12px;padding:13px;font-size:16px;margin:9px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.toast{min-height:20px;color:#a9c7ff;text-align:center;font-size:12px;margin-top:10px}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shortcut{padding:14px;border-radius:14px;background:var(--panel2);font-weight:650}
+footer{text-align:center;color:#78869b;font-size:11px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="tv">▣</div><span>HISENSE</span></div><span class="status" id="status">Not connected</span></header>
+<h1>TV Remote</h1><div class="sub">65A6109FUWA · Google TV</div>
+<section class="card">
+ <div class="row"><strong>Power &amp; shortcuts</strong><button class="iconbtn power" data-action="Power">⏻</button></div>
+ <div class="controls">
+  <div class="control"><button class="iconbtn" data-action="Home">⌂</button>Home</div>
+  <div class="control"><button class="iconbtn" data-action="Back">↶</button>Back</div>
+  <div class="control"><button class="iconbtn" data-action="Mute">◖</button>Mute</div>
+  <div class="control"><button class="iconbtn" data-action="Menu">⋯</button>Menu</div>
+ </div>
+</section>
+<section class="card">
+ <strong>Navigation</strong>
+ <div class="dpad">
+  <div class="blank"></div><button data-action="Up">▲</button><div class="blank"></div>
+  <button data-action="Left">◀</button><button class="ok" data-action="OK">OK</button><button data-action="Right">▶</button>
+  <div class="blank"></div><button data-action="Down">▼</button><div class="blank"></div>
+ </div>
+ <div class="toast" id="toast">Remote interface preview — TV commands are not connected yet.</div>
+</section>
+<section class="card">
+ <strong>Volume &amp; playback</strong>
+ <div class="controls">
+  <div class="control"><button class="iconbtn" data-action="VolumeDown">−</button>Volume −</div>
+  <div class="control"><button class="iconbtn" data-action="VolumeUp">＋</button>Volume +</div>
+  <div class="control"><button class="iconbtn" data-action="PlayPause">⏯</button>Play / pause</div>
+ </div>
+</section>
+<section class="card">
+ <strong>TV connection</strong>
+ <p class="small">This first version is the remote's visual prototype. A secure Google TV connection and pairing service still need to be added; these buttons do not send commands to your TV yet.</p>
+ <label class="small" for="ip">TV IP address (optional)</label>
+ <input id="ip" inputmode="decimal" placeholder="Example: 192.168.1.25">
+ <button class="widebtn" id="pair">Connection setup</button>
+ <p class="small" id="pairinfo">Keep your iPhone and TV on the same Wi‑Fi network. Pairing support will be added in the next development step.</p>
+</section>
+<section class="card">
+ <strong>App shortcuts</strong>
+ <div class="shortcuts" style="margin-top:13px">
+  <button class="shortcut" data-action="YouTube">▶ YouTube</button>
+  <button class="shortcut" data-action="Netflix">N Netflix</button>
+ </div>
+</section>
+<footer>Hisense Remote · Prototype v0.1</footer>
+</main>
+<script>
+const toast=document.getElementById('toast');
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
+ toast.textContent=b.dataset.action+' selected — TV connection is not enabled in this prototype.';
+}));
+document.getElementById('pair').addEventListener('click',()=>{
+ const ip=document.getElementById('ip').value.trim();
+ document.getElementById('pairinfo').textContent=ip
+ ? 'IP saved for the next setup step: '+ip+'. No connection has been made yet.'
+ : 'Find the TV IP address in Settings → Network & Internet → your connected network.';
+});
+</script>
+</body>
+</html>
